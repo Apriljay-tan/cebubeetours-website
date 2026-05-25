@@ -1,0 +1,38 @@
+import { Link } from "react-router-dom"
+
+const Ads = () => {
+   return (
+      <div className="tg-ads-area tg-ads-su-space p-relative z-index-1">
+         <div className="container">
+            <div className="row">
+               <div className="col-lg-6 col-md-6 mb-30 wow fadeInUp" data-wow-delay=".4s" data-wow-duration=".6s">
+                  <div className="tg-ads-wrap-3 tg-ads-su-wrapper include-bg fix" style={{ backgroundImage: `url(/assets/img/ads/su/bg.jpg)` }}>
+                     <div className="tg-ads-content-2">
+                        <div className="tg-ads-discount-inner mb-20">
+                           <span className="travel">Cebu Bohol Bee Tour</span>
+                           <div className="tg-ads-discount d-flex align-items-center">
+                              <h2 className="mb-0 mr-5">100%</h2>
+                              <div>
+                                 <h3 className="mb-0">Local</h3>
+                                 <span>Support</span>
+                              </div>
+                           </div>
+                        </div>
+                        <div className="tg-ads-btn">
+                           <Link to="/contact" className="tg-btn">Inquire Now</Link>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div className="col-lg-6 col-md-6 mb-30 wow fadeInUp" data-wow-delay=".6s" data-wow-duration=".6s">
+                  <div className="tg-ads-su-wrap h-100">
+                     <img className="w-100 h-100" src="/assets/img/ads/su/banner.jpg" alt="" />
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   )
+}
+
+export default Ads

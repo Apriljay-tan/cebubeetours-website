@@ -1,0 +1,1589 @@
+:root {
+  --bee-primary: #f5b700;
+  --bee-black: #111111;
+  --bee-black-strong: #050505;
+  --bee-white: #ffffff;
+  --bee-soft-yellow: #fff7d6;
+}
+
+/* ═══════════════════════════════════════════
+   HAPPY GUESTS GALLERY PAGE
+═══════════════════════════════════════════ */
+
+.bee-gallery-section {
+  background: #fafaf8;
+}
+
+.bee-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.bee-gallery-item {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  background: #f0ead5;
+  outline: none;
+}
+
+.bee-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.38s ease;
+}
+
+.bee-gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.bee-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.bee-gallery-item:hover .bee-gallery-overlay,
+.bee-gallery-item:focus-visible .bee-gallery-overlay {
+  opacity: 1;
+}
+
+.bee-gallery-item:focus-visible {
+  outline: 3px solid var(--bee-primary);
+  outline-offset: 2px;
+}
+
+.bee-gallery-item--empty {
+  cursor: default;
+}
+
+.bee-gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #fff9e4 0%, #fef0aa 55%, #fce46a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(180, 130, 0, 0.45);
+}
+
+.bee-gallery-placeholder span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Lightbox */
+.bee-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+  cursor: zoom-out;
+}
+
+.bee-lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+  transition: background 0.18s;
+}
+
+.bee-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.bee-lightbox-img {
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  cursor: default;
+}
+
+/* Gallery responsive */
+@media (max-width: 1100px) {
+  .bee-gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .bee-gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bee-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   LEGITIMACY CORNER PAGE
+═══════════════════════════════════════════ */
+
+.bee-legit-section {
+  background: #fafaf8;
+}
+
+/* Certificate card */
+.bee-legit-cert-card {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #ede8d6;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.bee-legit-cert-label {
+  background: var(--bee-primary);
+  color: var(--bee-black);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 10px 20px;
+}
+
+.bee-legit-cert-img {
+  width: 100%;
+  display: block;
+}
+
+/* Info panel */
+.bee-legit-info {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #ede8d6;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.07);
+  padding: 32px 28px;
+  height: 100%;
+}
+
+.bee-legit-info-header {
+  margin-bottom: 24px;
+}
+
+.bee-legit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bee-soft-yellow);
+  border: 1px solid #e2cf6e;
+  color: #6b5100;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.bee-legit-info-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--bee-black);
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+.bee-legit-info-desc {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Checklist */
+.bee-legit-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  border-top: 1px solid #f0ead5;
+  padding-top: 20px;
+}
+
+.bee-legit-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.bee-legit-check-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  background: #e6f7ed;
+  color: #1a7a44;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+/* Contact CTA */
+.bee-legit-contact {
+  border-top: 1px solid #f0ead5;
+  padding-top: 20px;
+}
+
+.bee-legit-contact-label {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 14px;
+}
+
+/* ═══════════════════════════════════════════
+   HERO SEARCH BAR — RESPONSIVE FIX
+═══════════════════════════════════════════ */
+
+/* Allow items to wrap onto multiple rows */
+.tg-booking-form-input-group {
+  flex-wrap: wrap !important;
+}
+
+/* Each field: grow but don't shrink below a comfortable width */
+.tg-booking-form-parent-inner {
+  flex: 1 1 140px;
+}
+
+/* Destination / Package field gets extra width — names are long */
+.tg-booking-form-parent-inner:first-child {
+  flex: 2 1 200px;
+}
+
+/* Search button always full-width on its row when it wraps */
+.tg-booking-form-search-btn {
+  flex: 0 0 auto;
+}
+
+/* 2-per-row on tablet */
+@media (max-width: 860px) {
+  .tg-booking-form-parent-inner {
+    flex: 1 1 calc(50% - 20px);
+    min-width: 0;
+  }
+
+  .tg-booking-form-parent-inner:first-child {
+    flex: 1 1 100%;
+  }
+
+  .tg-booking-form-search-btn {
+    flex: 1 1 100%;
+  }
+
+  .tg-booking-form-search-btn .bk-search-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* 1-per-row on mobile */
+@media (max-width: 480px) {
+  .tg-booking-form-parent-inner {
+    flex: 1 1 100%;
+  }
+}
+
+/* ── Price badge used on other tour listing pages ── */
+.tg-listing-item-price-discount {
+  background-image: none !important;
+  background-color: var(--bee-black);
+  color: var(--bee-primary) !important;
+  border-radius: 0 6px 6px 0;
+  padding-right: 14px;
+}
+
+/* ═══════════════════════════════════════════
+   TRAVEL PACKAGES PAGE
+═══════════════════════════════════════════ */
+
+/* ── Filter bar ── */
+.bee-filterbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bee-filterbar__types {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bee-filterbar__dests {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bee-type-pill {
+  padding: 9px 24px;
+  border: 2px solid var(--bee-primary);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--bee-black);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  line-height: 1;
+}
+
+.bee-type-pill--active {
+  background: var(--bee-primary);
+  color: var(--bee-black);
+}
+
+.bee-type-pill:not(.bee-type-pill--active):hover {
+  background: var(--bee-soft-yellow);
+}
+
+.bee-dest-pill {
+  padding: 6px 15px;
+  border: 1.5px solid #ddd;
+  border-radius: 100px;
+  background: #fff;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+
+.bee-dest-pill--active {
+  border-color: var(--bee-primary);
+  background: var(--bee-soft-yellow);
+  color: var(--bee-black);
+  font-weight: 600;
+}
+
+.bee-dest-pill:not(.bee-dest-pill--active):hover {
+  border-color: #aaa;
+  color: var(--bee-black);
+}
+
+/* Top row: type pills + currency selector side by side */
+.bee-filterbar__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Currency selector wrapper */
+.bee-currency-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid #ddd;
+  border-radius: 100px;
+  padding: 6px 14px 6px 10px;
+  transition: border-color 0.18s;
+}
+
+.bee-currency-wrap:focus-within {
+  border-color: var(--bee-primary);
+}
+
+.bee-currency-icon {
+  color: #888;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.bee-currency-select {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bee-black);
+  cursor: pointer;
+  padding: 0;
+  max-width: 200px;
+}
+
+/* Results row: label + rate disclaimer */
+.bee-results-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bee-results-label {
+  font-size: 14px;
+  color: #888;
+  margin: 0;
+}
+
+.bee-rate-note {
+  font-size: 12px;
+  color: #b88a00;
+  background: var(--bee-soft-yellow);
+  border: 1px solid #e2cf6e;
+  border-radius: 6px;
+  padding: 3px 10px;
+  margin: 0;
+}
+
+/* Currency badge inside modal chips */
+.bee-modal-chip--currency {
+  background: var(--bee-black);
+  color: var(--bee-primary);
+  border: none;
+}
+
+/* Currency badge next to "Per Pax Rates" heading */
+.bee-modal-rates-currency-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--bee-primary);
+  color: var(--bee-black);
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+  letter-spacing: 0.05em;
+}
+
+/* Disclaimer under rate grid */
+.bee-modal-rate-disclaimer {
+  font-size: 11px;
+  color: #aaa;
+  margin: 8px 0 0;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .bee-filterbar__top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bee-currency-select {
+    max-width: 160px;
+  }
+}
+
+/* ── Card grid ── */
+.bee-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* ── Card ── */
+.bee-pkg-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #ede8d6;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  outline: none;
+}
+
+.bee-pkg-card:hover,
+.bee-pkg-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.13);
+}
+
+.bee-pkg-card:focus-visible {
+  outline: 3px solid var(--bee-primary);
+  outline-offset: 2px;
+}
+
+/* Thumb */
+.bee-pkg-thumb {
+  position: relative;
+  height: 175px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bee-pkg-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.38s ease;
+}
+
+.bee-pkg-card:hover .bee-pkg-thumb img {
+  transform: scale(1.08);
+}
+
+/* Badge */
+.bee-pkg-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(17, 17, 17, 0.88);
+  color: var(--bee-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 6px;
+  z-index: 2;
+  line-height: 1.4;
+}
+
+.bee-pkg-badge--seller {
+  background: var(--bee-primary);
+  color: var(--bee-black);
+}
+
+/* Hover overlay */
+.bee-pkg-hover-layer {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.bee-pkg-card:hover .bee-pkg-hover-layer,
+.bee-pkg-card:focus-visible .bee-pkg-hover-layer {
+  opacity: 1;
+}
+
+/* Body */
+.bee-pkg-body {
+  padding: 12px 14px 6px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bee-pkg-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--bee-black);
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.bee-pkg-dest {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 11px;
+  color: #999;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.bee-pkg-dest svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Footer */
+.bee-pkg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px 12px;
+  border-top: 1px solid #f0ead5;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bee-pkg-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--bee-black);
+  line-height: 1.2;
+}
+
+.bee-pkg-duration-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #888;
+  background: #f5f5f5;
+  border-radius: 6px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Coming-soon cards ── */
+.bee-pkg-card--soon {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.bee-pkg-card--soon:hover,
+.bee-pkg-card--soon:focus-visible {
+  transform: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.bee-pkg-card--soon .bee-pkg-hover-layer,
+.bee-pkg-card--soon .bee-pkg-thumb img {
+  display: none;
+}
+
+.bee-pkg-soon-thumb {
+  background: linear-gradient(145deg, #fff9e4 0%, #fef0aa 60%, #fce56a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bee-pkg-soon-icon {
+  color: rgba(180, 130, 0, 0.3);
+}
+
+.bee-pkg-badge--soon {
+  background: rgba(180, 130, 0, 0.18);
+  color: #7a5800;
+  border: 1px dashed rgba(180, 130, 0, 0.5);
+}
+
+.bee-pkg-title--muted {
+  color: #bbb;
+}
+
+.bee-pkg-dest--muted {
+  color: #ccc;
+}
+
+.bee-pkg-dest--muted svg {
+  opacity: 0.4;
+}
+
+.bee-pkg-soon-price {
+  font-size: 12px;
+  font-style: italic;
+  color: #ccc;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════
+   DETAIL MODAL
+═══════════════════════════════════════════ */
+
+.bee-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.bee-modal {
+  position: relative;
+  width: min(960px, 100%);
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bee-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.85);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s;
+}
+
+.bee-modal-close:hover {
+  background: var(--bee-black);
+}
+
+/* Layout: image left + content right */
+.bee-modal-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Image column */
+.bee-modal-img-col {
+  position: relative;
+  flex: 0 0 360px;
+  overflow: hidden;
+}
+
+.bee-modal-img-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bee-modal-badge {
+  top: 14px;
+  left: 14px;
+  font-size: 11px;
+}
+
+/* Content column */
+.bee-modal-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 28px 24px;
+  min-width: 0;
+}
+
+.bee-modal-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.bee-modal-chip {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bee-soft-yellow);
+  border: 1px solid #e2cf6e;
+  color: #6b5100;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+.bee-modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--bee-black);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.bee-modal-dest {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: #888;
+  margin: 0 0 22px;
+}
+
+.bee-modal-section {
+  margin-bottom: 20px;
+}
+
+.bee-modal-section-heading {
+  font-size: 11px;
+  font-weight: 800;
+  color: #777;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.bee-modal-section-heading--inc {
+  color: #1a7a44;
+}
+
+.bee-modal-section-heading--exc {
+  color: #c0392b;
+}
+
+/* Rates grid */
+.bee-modal-rates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.bee-modal-rate-cell {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bee-soft-yellow);
+  border: 1px solid #e2cf6e;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.bee-modal-rate-cell strong {
+  color: var(--bee-black-strong);
+  font-weight: 700;
+}
+
+.bee-modal-price-fallback {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--bee-black);
+  margin: 0;
+}
+
+/* Inc / Exc two-col */
+.bee-modal-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* Check lists */
+.bee-modal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bee-modal-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 7px;
+  line-height: 1.45;
+}
+
+.bee-modal-list--inc li::before,
+.bee-modal-list--exc li::before,
+.bee-modal-list--highlights li::before {
+  flex-shrink: 0;
+  min-width: 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.bee-modal-list--inc li::before {
+  content: "✓";
+  background: #e6f7ed;
+  color: #1a7a44;
+}
+
+.bee-modal-list--exc li::before {
+  content: "✕";
+  background: #fef0ee;
+  color: #c0392b;
+}
+
+.bee-modal-list--highlights li::before {
+  content: "★";
+  background: var(--bee-soft-yellow);
+  color: #c47a00;
+}
+
+/* CTA */
+.bee-modal-cta-wrap {
+  padding-top: 16px;
+  border-top: 1px solid #f0ead5;
+  margin-top: 4px;
+}
+
+.bee-modal-inquire-btn {
+  display: inline-block;
+  background: var(--bee-primary);
+  color: var(--bee-black) !important;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 14px 32px;
+  border-radius: 12px;
+  text-decoration: none !important;
+  transition: background 0.18s, transform 0.15s;
+  letter-spacing: 0.02em;
+}
+
+.bee-modal-inquire-btn:hover {
+  background: #e6aa00;
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════
+   HOMEPAGE FEATURED PACKAGES
+═══════════════════════════════════════════ */
+
+.bee-home-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+/* Stretch the title link to cover the entire card */
+.bee-home-pkg-card {
+  position: relative;
+}
+
+.bee-home-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bee-home-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Keep the Inquire button above the stretched link overlay */
+.bee-home-pkg-card .bee-pkg-footer {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 1100px) {
+  .bee-home-pkg-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .bee-home-pkg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+
+/* 4 cols */
+@media (max-width: 1400px) {
+  .bee-pkg-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 3 cols + narrow modal image */
+@media (max-width: 1100px) {
+  .bee-pkg-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bee-modal-img-col {
+    flex: 0 0 300px;
+  }
+}
+
+/* modal stacks vertically */
+@media (max-width: 860px) {
+  .bee-modal-layout {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .bee-modal-img-col {
+    flex: 0 0 230px;
+    width: 100%;
+  }
+
+  .bee-modal-content {
+    overflow-y: visible;
+    padding: 20px 20px 24px;
+    flex: none;
+  }
+
+  .bee-modal-rates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bee-modal-two-col {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* 2 cols */
+@media (max-width: 768px) {
+  .bee-pkg-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .bee-filterbar__dests {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .bee-filterbar__dests::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bee-modal-backdrop {
+    padding: 12px;
+  }
+
+  .bee-modal {
+    max-height: 92vh;
+  }
+
+  .bee-modal-title {
+    font-size: 19px;
+  }
+}
+
+/* 1 col — mobile */
+@media (max-width: 480px) {
+  .bee-pkg-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .bee-pkg-thumb {
+    height: 210px;
+  }
+
+  .bee-pkg-soon-thumb {
+    height: 210px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL ANIMATIONS  (WOW-compatible)
+═══════════════════════════════════════════ */
+
+/* Hide until IntersectionObserver fires */
+.wow {
+  visibility: hidden;
+}
+
+.wow.animated {
+  visibility: visible;
+}
+
+/* ── Keyframes ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.82); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bee-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes bee-pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 183, 0, 0.45); }
+  50%       { box-shadow: 0 0 0 12px rgba(245, 183, 0, 0); }
+}
+
+@keyframes bee-shine {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Animation class bindings ── */
+.wow.fadeInUp       { animation-name: fadeInUp; }
+.wow.fadeInDown     { animation-name: fadeInDown; }
+.wow.fadeInLeft     { animation-name: fadeInLeft; }
+.wow.fadeInRight    { animation-name: fadeInRight; }
+.wow.fadeIn         { animation-name: fadeIn; }
+.wow.zoomIn         { animation-name: zoomIn; }
+
+/* ── Floating decorative elements ── */
+.tg-hero__shape,
+.tg-hero-shape,
+[class*="shape-"] {
+  animation: bee-float 4s ease-in-out infinite;
+}
+
+/* ── CTA button pulse ── */
+.tg-btn,
+.bee-modal-inquire-btn {
+  position: relative;
+}
+
+.tg-btn:focus-visible,
+.bee-modal-inquire-btn:focus-visible {
+  animation: bee-pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* ── Stagger helpers (applied inline via data-wow-delay) ── */
+.bee-pkg-card.wow,
+.bee-gallery-item.wow {
+  animation-name: fadeInUp;
+}
+
+/* ═══════════════════════════════════════════
+   DESTINATION ATTRACTION SHOWCASE SECTION
+═══════════════════════════════════════════ */
+
+.bee-attract-section {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  background: #050505;
+}
+
+/* ── Scrolling image strip ── */
+.bee-attract-strip-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bee-attract-strip {
+  display: flex;
+  height: 100%;
+  /* width is auto — the flex children set it */
+  animation: bee-attract-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.bee-attract-frame {
+  flex-shrink: 0;
+  width: 360px;
+  height: 100%;
+}
+
+.bee-attract-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.72) saturate(1.15);
+}
+
+@keyframes bee-attract-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Pause on hover so users can appreciate the images */
+.bee-attract-section:hover .bee-attract-strip {
+  animation-play-state: paused;
+}
+
+/* ── Overlay: dark gradient vignette so text pops ── */
+.bee-attract-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(5,5,5,0.55) 0%, rgba(5,5,5,0.45) 50%, rgba(5,5,5,0.72) 100%),
+    linear-gradient(to right, rgba(5,5,5,0.5) 0%, transparent 25%, transparent 75%, rgba(5,5,5,0.5) 100%);
+  pointer-events: none;
+}
+
+/* ── Text content ── */
+.bee-attract-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bee-attract-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bee-primary);
+  margin: 0 0 18px;
+}
+
+.bee-attract-title {
+  font-size: clamp(28px, 4.5vw, 52px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  margin: 0 0 20px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.bee-attract-sub {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* CTA buttons */
+.bee-attract-btn {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 14px 32px;
+  border-radius: 12px;
+  text-decoration: none !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.bee-attract-btn:hover {
+  transform: translateY(-3px);
+}
+
+.bee-attract-btn--primary {
+  background: var(--bee-primary);
+  color: var(--bee-black) !important;
+}
+
+.bee-attract-btn--primary:hover {
+  background: #e6aa00;
+}
+
+.bee-attract-btn--outline {
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  color: #fff !important;
+  background: transparent;
+}
+
+.bee-attract-btn--outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .bee-attract-section {
+    height: 480px;
+  }
+
+  .bee-attract-frame {
+    width: 260px;
+  }
+
+  .bee-attract-title {
+    font-size: 28px;
+  }
+
+  .bee-attract-sub {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bee-attract-section {
+    height: 520px;
+  }
+
+  .bee-attract-frame {
+    width: 200px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   CERTIFICATE ZOOM MODAL
+═══════════════════════════════════════════ */
+
+/* Clickable wrapper on cert image */
+.bee-legit-cert-img-wrap {
+  position: relative;
+  cursor: zoom-in;
+  overflow: hidden;
+  display: block;
+}
+
+.bee-legit-cert-img-wrap:hover .bee-legit-cert-img {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
+
+.bee-legit-cert-zoom-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+.bee-legit-cert-img-wrap:hover .bee-legit-cert-zoom-hint {
+  opacity: 1;
+}
+
+/* Backdrop */
+.bee-cert-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 11000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 60px;
+}
+
+/* Toolbar */
+.bee-cert-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background: rgba(17, 17, 17, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 11001;
+  padding: 0 20px;
+}
+
+.bee-cert-tool-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.bee-cert-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.bee-cert-tool-btn--fit {
+  width: auto;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.bee-cert-tool-btn--close {
+  background: rgba(192, 57, 43, 0.5);
+  border-color: rgba(192, 57, 43, 0.7);
+  margin-left: 8px;
+}
+
+.bee-cert-tool-btn--close:hover {
+  background: rgba(192, 57, 43, 0.8);
+}
+
+.bee-cert-zoom-pct {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 44px;
+  text-align: center;
+}
+
+/* Hint */
+.bee-cert-hint {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 12px;
+  position: fixed;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+
+/* Viewport */
+.bee-cert-viewport {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bee-cert-img {
+  max-width: 90vw;
+  max-height: calc(100vh - 80px);
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.7);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Label (e.g. "3 / 20" for gallery) */
+.bee-cert-label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+/* Prev / Next arrows */
+.bee-cert-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 11002;
+  transition: background 0.15s;
+  padding-bottom: 3px;
+}
+
+.bee-cert-nav:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.bee-cert-nav--prev { left: 16px; }
+.bee-cert-nav--next { right: 16px; }
+
+@media (max-width: 480px) {
+  .bee-cert-toolbar {
+    gap: 4px;
+    padding: 0 10px;
+  }
+
+  .bee-cert-tool-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .bee-cert-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 26px;
+  }
+
+  .bee-cert-nav--prev { left: 6px; }
+  .bee-cert-nav--next { right: 6px; }
+}

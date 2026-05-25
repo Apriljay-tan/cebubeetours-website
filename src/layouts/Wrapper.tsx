@@ -1,0 +1,16 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { ToastContainer } from "react-toastify";
+import ScrollToTop from "../components/common/ScrollToTop";
+import UseWowAnimation from "../hooks/UseWowAnimation";
+
+const Wrapper = ({ children }: any) => {
+    UseWowAnimation();
+
+    return <>
+        {children}
+        <ScrollToTop />
+        <ToastContainer position="top-center" />
+    </>;
+}
+
+export default Wrapper
